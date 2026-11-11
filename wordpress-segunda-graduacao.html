@@ -129,7 +129,7 @@ button { cursor: pointer; border: none; background: none; }
     padding: 44px 0 0;
     max-width: 560px;
 }
-.hero-logo { height: 46px !important; max-height: 46px !important; width: auto !important; max-width: 170px !important; object-fit: contain !important; margin-bottom: 16px !important; align-self: flex-start !important; display: block !important; }
+.hero-logo { display: none !important; }
 .hero-pill {
     display: inline-block;
     align-self: flex-start;
@@ -944,213 +944,90 @@ body.has-sticky-cta .wpp { bottom: 100px; }
 }
 
 @media (max-width: 768px) {
-    .sticky-cta-text small { display: none; }
-    .sticky-cta-text strong { font-size: .92rem; }
-    .sticky-cta-icon { width: 38px; height: 38px; }
-    .sticky-cta-inner { gap: 12px; padding-top: 10px; padding-bottom: 10px; }
-    .sticky-cta-btn { padding: 12px 16px; font-size: .74rem; }
-    .wpp { width: 46px; height: 46px; bottom: 16px; right: 16px; }
-    body.has-sticky-cta .wpp { bottom: 84px; }
-}
-
-/* ---------- BENEFÍCIOS DO CARD + BOTÃO POPUP 3597 (CLEAN & GOLD) ---------- */
-.form-benefits-list {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    margin: 12px 0 14px;
-    padding: 13px 14px;
-    background: #fbf9f5;
-    border-radius: 10px;
-    border: 1px solid #ede7dc;
-}
-.f-benefit {
-    font-size: 0.84rem;
-    color: #243329;
-    font-weight: 500;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    line-height: 1.35;
-}
-.f-benefit span {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: rgba(26, 158, 77, 0.14);
-    color: #127539;
-    font-weight: 900;
-    font-size: 0.74rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-.btn-submit.open-popup-trigger {
-    width: 100%;
-    padding: 13px 18px;
-    background: linear-gradient(135deg, #189849 0%, #107234 100%);
-    color: #ffffff !important;
-    font-size: clamp(0.82rem, 1.8vw, 0.92rem);
-    font-weight: 800;
-    border-radius: 100px;
-    border: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    text-decoration: none !important;
-    transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
-    box-shadow: 0 10px 24px -6px rgba(20, 130, 60, 0.42);
-    letter-spacing: 0.03em;
-    white-space: nowrap;
-    text-transform: uppercase;
-}
-.btn-submit.open-popup-trigger:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 14px 28px -6px rgba(20, 130, 60, 0.58);
-    filter: brightness(1.05);
-    color: #ffffff !important;
-}
-.form-note {
-    font-size: 0.74rem;
-    color: #637067;
-    text-align: center;
-    margin-top: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-}
-
-/* ---------- FORMULÁRIO / POPUP DO ELEMENTOR (shortcode 3597) ---------- */
-.elform { display: block; }
-.elform .elementor-form {
-    --e-form-fields-gap: 12px;
-    --e-form-fields-row-gap: 12px;
-    --e-form-fields-text-color: var(--ink);
-    --e-form-fields-background-color: #fff;
-    --e-form-fields-border-color: transparent;
-    --e-form-fields-focus-color: var(--green);
-    --e-form-fields-placeholder-color: #9aa096;
-    margin: 0;
-    padding: 0 !important;
-    background: transparent !important;
-    border: none !important;
-    border-radius: 0 !important;
-}
-.elform .elementor-form-fields-wrapper {
-    display: flex; flex-wrap: wrap;
-    gap: 12px !important;
-    margin: 0;
-}
-.elform .elementor-field-group {
-    width: 100%;
-    padding: 0 !important;
-    margin: 0 !important;
-}
-.elform .elementor-field-label {
-    display: block;
-    color: rgba(255,255,255,.92);
-    font-size: .78rem; font-weight: 500;
-    margin-bottom: 4px;
-}
-.elform .elementor-field-label-required { color: var(--red); }
-.elform .elementor-field {
-    width: 100%;
-    padding: 11px 18px !important;
-    border: none !important;
-    border-radius: 100px !important;
-    font-size: .9rem;
-    color: var(--ink);
-    background: #fff !important;
-    box-shadow: none !important;
-    transition: box-shadow .2s;
-}
-.elform .elementor-field:focus {
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(26,158,77,.55) !important;
-}
-.elform .elementor-button {
-    width: 100%;
-    background: var(--green) !important;
-    color: #fff !important;
-    border: none !important;
-    border-radius: 100px !important;
-    font-size: .9rem; font-weight: 700;
-    padding: 13px 20px !important;
-    transition: background .2s, transform .2s, box-shadow .2s;
-}
-.elform .elementor-button:hover {
-    background: var(--green-dark) !important;
-    color: #fff !important;
-    transform: translateY(-2px);
-    box-shadow: 0 14px 28px -12px rgba(26,158,77,.9);
-}
-.elform .elementor-field-type-submit { width: 100%; }
-/* LGPD / checkbox */
-.elform .elementor-field-subgroup { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
-.elform .elementor-field-option { display: flex; align-items: flex-start; gap: 8px; padding: 0; }
-.elform .elementor-field-option input[type="checkbox"],
-.elform .elementor-field-option input[type="radio"] {
-    flex-shrink: 0;
-    width: 16px; height: 16px;
-    margin-top: 2px;
-    accent-color: var(--green);
-    cursor: pointer;
-}
-.elform .elementor-field-option label {
-    font-size: .74rem; line-height: 1.5;
-    color: rgba(255,255,255,.75);
-    cursor: pointer;
-}
-/* mensagens do Elementor */
-.elform .elementor-message { margin-top: 4px; font-size: .82rem; }
-.elform .elementor-message-success { color: #4ade80; }
-.elform .elementor-message-danger { color: #ffb4ae; }
-.elform .elementor-indicator { background: #fff; }
-
-/* ---------- REVEAL ---------- */
-.reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-.reveal.visible { opacity: 1 !important; transform: none !important; }
-
-/* ---------- RESPONSIVE ---------- */
-@media (max-width: 1200px) {
-    .wrap { padding: 0 28px; }
-    .hero-grid { grid-template-columns: 1fr; gap: 0; min-height: unset; }
-    .hero-left { max-width: 100%; min-height: 0; padding: 44px 0 36px; }
-    .hero h1 { font-size: clamp(1.8rem, 3vw, 2.5rem); }
-    .hero-stats { gap: 32px; }
-    .hero-center { max-width: 440px; margin: 0 auto; }
-    .video-frame { position: relative; top: auto; left: auto; transform: none; width: 100%; }
-    .hero-right { min-height: 0; padding: 36px 0 48px; align-items: stretch; }
-    .form-card { max-width: 480px; margin: 0 auto; }
-}
-
-@media (max-width: 980px) {
-    .cards-3, .depo-grid { grid-template-columns: 1fr 1fr; }
-    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
-    .mods { grid-template-columns: 1fr; }
-    .mod { border-right: none; }
-    .mod:nth-last-child(-n+2) { border-bottom: 1px solid var(--line); }
-    .mod:last-child { border-bottom: none; }
-    .course-facts { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 768px) {
     .cards-3, .depo-grid { grid-template-columns: 1fr; }
     .cta-inner { flex-direction: column; text-align: left; align-items: flex-start; }
     .footer-grid { grid-template-columns: 1fr; }
     .section { padding: 64px 0; }
-    .hero-stats { gap: 24px; }
     .topbar p { font-size: .74rem; }
+    .hero-left {
+        align-items: center;
+        text-align: center;
+        padding: 32px 0 28px;
+        margin: 0 auto;
+        max-width: 100%;
+    }
+    .hero-logo { display: none !important; }
+    .hero-badges {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 20px;
+        width: 100%;
+    }
+    .hero-badges .hero-pill {
+        margin-bottom: 0;
+    }
+    .hero-pill, .offer-badge {
+        align-self: center;
+        text-align: center;
+    }
+    .hero h1 {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+        font-size: clamp(1.85rem, 5.5vw, 2.4rem);
+    }
+    .hero-sub {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+        max-width: 100%;
+    }
+    .hero-stats {
+        justify-content: center;
+        gap: 20px;
+        width: 100%;
+        max-width: 440px;
+        margin: 0 auto 28px;
+        text-align: center;
+    }
+    .stat {
+        text-align: center;
+    }
+    .stat strong {
+        text-align: center;
+    }
+    .stat .stars {
+        text-align: center;
+    }
+    .stat-note {
+        text-align: center;
+    }
+    .hero-proof {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        width: 100%;
+        margin: 0 auto;
+        text-align: center;
+    }
 }
 
 @media (max-width: 480px) {
     .wrap { padding: 0 18px; }
     .form-card { border-radius: 12px; padding: 24px 20px; }
-    .hero-logo { height: 44px; }
+    .hero-left { padding: 24px 0 20px; }
+    .hero-logo { display: none !important; }
+    .hero-badges { gap: 8px; margin-bottom: 16px; }
+    .hero-pill, .offer-badge { font-size: .72rem; padding: 8px 16px; }
+    .hero h1 { font-size: clamp(1.65rem, 6.5vw, 2.1rem); }
+    .hero-sub { font-size: .92rem; line-height: 1.5; margin-bottom: 20px; }
+    .hero-stats { gap: 14px; margin-bottom: 22px; }
+    .stat strong { font-size: .95rem; }
+    .stat-note { font-size: .72rem; }
     .numbers-big { font-size: 3rem; }
     .mod { padding: 20px; }
     .course-facts { grid-template-columns: 1fr; }

@@ -105,7 +105,7 @@ button { cursor: pointer; border: none; background: none; }
     padding: 44px 0 0;
     max-width: 560px;
 }
-.hero-logo { height: 46px !important; max-height: 46px !important; width: auto !important; max-width: 170px !important; object-fit: contain !important; margin-bottom: 16px !important; align-self: flex-start !important; display: block !important; }
+.hero-logo { display: none !important; }
 .hero-pill {
     display: inline-block;
     align-self: flex-start;
@@ -1092,14 +1092,86 @@ body.has-sticky-cta .wpp { bottom: 100px; }
     .cta-inner { flex-direction: column; text-align: left; align-items: flex-start; }
     .footer-grid { grid-template-columns: 1fr; }
     .section { padding: 64px 0; }
-    .hero-stats { gap: 24px; }
     .topbar p { font-size: .74rem; }
+    .hero-left {
+        align-items: center;
+        text-align: center;
+        padding: 32px 0 28px;
+        margin: 0 auto;
+        max-width: 100%;
+    }
+    .hero-logo { display: none !important; }
+    .hero-badges {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 20px;
+        width: 100%;
+    }
+    .hero-badges .hero-pill {
+        margin-bottom: 0;
+    }
+    .hero-pill, .offer-badge {
+        align-self: center;
+        text-align: center;
+    }
+    .hero h1 {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+        font-size: clamp(1.85rem, 5.5vw, 2.4rem);
+    }
+    .hero-sub {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+        max-width: 100%;
+    }
+    .hero-stats {
+        justify-content: center;
+        gap: 20px;
+        width: 100%;
+        max-width: 440px;
+        margin: 0 auto 28px;
+        text-align: center;
+    }
+    .stat {
+        text-align: center;
+    }
+    .stat strong {
+        text-align: center;
+    }
+    .stat .stars {
+        text-align: center;
+    }
+    .stat-note {
+        text-align: center;
+    }
+    .hero-proof {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        width: 100%;
+        margin: 0 auto;
+        text-align: center;
+    }
 }
 
 @media (max-width: 480px) {
     .wrap { padding: 0 18px; }
     .form-card { border-radius: 12px; padding: 24px 20px; }
-    .hero-logo { height: 44px; }
+    .hero-left { padding: 24px 0 20px; }
+    .hero-logo { display: none !important; }
+    .hero-badges { gap: 8px; margin-bottom: 16px; }
+    .hero-pill, .offer-badge { font-size: .72rem; padding: 8px 16px; }
+    .hero h1 { font-size: clamp(1.65rem, 6.5vw, 2.1rem); }
+    .hero-sub { font-size: .92rem; line-height: 1.5; margin-bottom: 20px; }
+    .hero-stats { gap: 14px; margin-bottom: 22px; }
+    .stat strong { font-size: .95rem; }
+    .stat-note { font-size: .72rem; }
     .numbers-big { font-size: 3rem; }
     .mod { padding: 20px; }
     .course-facts { grid-template-columns: 1fr; }
