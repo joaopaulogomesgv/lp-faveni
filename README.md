@@ -12,6 +12,7 @@ Repositório oficial de templates e landing pages de alta conversão do **Grupo 
 | **Neuropsicopedagogia Institucional e Clínica** | `index-neuropsicopedagogia.html` | `wordpress-neuropsicopedagogia.html` | `pagina-pronta-neuropsicopedagogia.html` | `page-pos-neuropsicopedagogia.php` |
 | **Pós-Graduação Geral (+1.000 Cursos)** | `index-pos-geral.html` | `wordpress-pos-geral.html` | — | — |
 | **Segunda Graduação** | `index-segunda-graduacao.html` | `wordpress-segunda-graduacao.html` | — | — |
+| **Black Friday (Catálogo Geral)** | — | `wordpress-black-friday.html` | — | — |
 
 ---
 

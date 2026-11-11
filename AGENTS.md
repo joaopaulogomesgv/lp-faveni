@@ -21,6 +21,10 @@ Sempre que o usuário solicitar a criação de uma nova Landing Page de curso ou
    - As disciplinas devem ser numeradas com 2 dígitos (`01`, `02`, ...).
    - A soma das horas na barra totalizadora (`.curriculum-total`) deve corresponder estritamente à soma aritmética de todas as matérias.
 5. **Integração Elementor Pro:**
-   - O popup da página ABA é o ID **3573** (Neuropsicopedagogia: **3525**, AEE: **3582**, Segunda Graduação: **3597**, Pós Geral: **3641**, Educação Especial e Inclusiva: **3661**, Alfabetização e Letramento: **3693**, Pós ChatGPT: **3719**).
+   - O popup da página ABA é o ID **3573** (Neuropsicopedagogia: **3525**, AEE: **3582**, Segunda Graduação: **3597**, Pós Geral: **3641**, Educação Especial e Inclusiva: **3661**, Alfabetização e Letramento: **3693**, Pós ChatGPT: **3719**, Black Friday / Catálogo Geral: **3641**).
    - Os botões de conversão devem ter a classe `.open-popup-trigger` e o link `#elementor-action:action=popup:open&settings=...` (com ID codificado em base64: para 3573 é `eyJpZCI6IjM1NzMiLCJ0b2dnbGUiOmZhbHNlfQ==`, para 3582 é `eyJpZCI6IjM1ODIiLCJ0b2dnbGUiOmZhbHNlfQ==`, para 3597 é `eyJpZCI6IjM1OTciLCJ0b2dnbGUiOmZhbHNlfQ==`, para 3641 é `eyJpZCI6IjM2NDEiLCJ0b2dnbGUiOmZhbHNlfQ==`, para 3661 é `eyJpZCI6IjM2NjEiLCJ0b2dnbGUiOmZhbHNlfQ==`, para 3693 é `eyJpZCI6IjM2OTMiLCJ0b2dnbGUiOmZhbHNlfQ==`, para 3719 é `eyJpZCI6IjM3MTkiLCJ0b2dnbGUiOmZhbHNlfQ==`).
    - Manter o shortcode fallback: `<div class="elform">[elementor-template id="<id-do-curso>"]</div>`.
+6. **Página Black Friday (`wordpress-black-friday.html`):**
+   - É a única LP pensada para campanha sazonal: autocontida (CSS/JS/logos base64 embutidos), com **cronômetro** controlado por `CONFIG.BF_DEADLINE` no JS (fuso de Brasília, ex.: `'2026-11-30T23:59:59-03:00'`) — ajustar a cada campanha.
+   - Usa o popup **3641** (mesmo do catálogo geral, pois a campanha vale para +1.000 cursos) e marca o lead com `origem: 'lp-bf-pos-26'` no webhook.
+   - Arquivo obrigatoriamente **UTF-8 sem BOM** (encoding corrompido já aconteceu nesta página; validar com grep de `Ã§`/`â€` antes de publicar).
