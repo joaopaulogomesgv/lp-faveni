@@ -11,6 +11,7 @@ Repositório oficial de templates e landing pages de alta conversão do **Grupo 
 | **ABA (Análise do Comportamento Aplicada)** | `index.html` | `wordpress.html` | `pagina-pronta.html` | `page-pos-aba.php` |
 | **Neuropsicopedagogia Institucional e Clínica** | `index-neuropsicopedagogia.html` | `wordpress-neuropsicopedagogia.html` | `pagina-pronta-neuropsicopedagogia.html` | `page-pos-neuropsicopedagogia.php` |
 | **Pós-Graduação Geral (+1.000 Cursos)** | `index-pos-geral.html` | `wordpress-pos-geral.html` | — | — |
+| **Pós-Graduação Geral V2 (tráfego pago)** | — | `wordpress-pos-geral-v2.html` | `pagina-pronta-pos-geral-v2.html` | — |
 | **Segunda Graduação** | `index-segunda-graduacao.html` | `wordpress-segunda-graduacao.html` | — | — |
 | **Black Friday (Catálogo Geral)** | — | `wordpress-black-friday.html` | — | — |
 

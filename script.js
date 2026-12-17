@@ -9,10 +9,10 @@ const CONFIG = {
     LEAD_ENDPOINT: 'https://n8n.favbot.ai/webhook/446479c3-932c-4289-8c1a-4b06e7d4b960',
     // Cópia de segurança: Google Sheet (Apps Script) que recebe o mesmo JSON.
     LEAD_BACKUP_ENDPOINT: 'https://script.google.com/macros/s/AKfycbzGxpAA3Q4Rm8GBLSv2fZfUecU1mbEX6NS9IktNZoIq-tUpqPU1Xr4MLsR-VUrVQ7GT3Q/exec',
-    // IDs já ativos no pos.faveni.edu.br (Site Kit + GTM).
-    GA4_ID: 'G-4HVBV4D2EH',
-    GTM_ID: 'GTM-K3PMSHN',
-    META_PIXEL_ID: '1186263093428672'
+    // Deixe vazio no WordPress: GTM/GA4/Meta Pixel já são carregados pelo tema/Site Kit (evita duplicação 2x).
+    GA4_ID: '',
+    GTM_ID: '',
+    META_PIXEL_ID: ''
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -73,9 +73,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const v = qp.get(k);
         if (v) {
             utm[k] = v;
-            try { sessionStorage.setItem('f_' + k, v); } catch (e) {}
+            try { sessionStorage.setItem('f_' + k, v); } catch (e) { }
         } else {
-            try { const s = sessionStorage.getItem('f_' + k); if (s) utm[k] = s; } catch (e) {}
+            try { const s = sessionStorage.getItem('f_' + k); if (s) utm[k] = s; } catch (e) { }
         }
     });
     document.querySelectorAll('form input[type="hidden"]').forEach(el => {
@@ -199,40 +199,88 @@ document.addEventListener('DOMContentLoaded', () => {
             media.appendChild(frame);
         });
     });
-
     /* ========================================================
-       Depoimentos em vídeo (MP4 nativo)
-       Pré-carrega o primeiro frame como capa; clique dá play.
+       Depoimentos em vídeo (MP4 nativo Faveni — capa lazy após scroll)
+       Zero download no load inicial (PageSpeed); exibe a foto real
+       do aluno assim que o visitante rola até a seção.
        ======================================================== */
-    document.querySelectorAll('[data-video]').forEach(media => {
+    const depoMedias = Array.from(document.querySelectorAll('[data-video]'));
+    const mountPosterVideo = (media, autoplay) => {
+        const src = (media.dataset.video || '').trim();
+        if (!/^https?:\/\/\S+\.mp4(\?\S*)?$/i.test(src)) return null;
+        let v = media.querySelector('video');
+        if (!v) {
+            v = document.createElement('video');
+            v.preload = autoplay ? 'auto' : 'metadata';
+            v.muted = !autoplay;
+            v.playsInline = true;
+            v.setAttribute('playsinline', '');
+            v.setAttribute('webkit-playsinline', '');
+            v.src = autoplay ? src : (src + '#t=0.5');
+            if (!autoplay) {
+                v.addEventListener('loadedmetadata', () => {
+                    if (v.currentTime === 0 && !media.classList.contains('playing')) {
+                        try { v.currentTime = 0.5; } catch (err) {}
+                    }
+                }, { once: true });
+            }
+            media.prepend(v);
+        }
+        return v;
+    };
+
+    depoMedias.forEach(media => {
         const src = (media.dataset.video || '').trim();
         if (!/^https?:\/\/\S+\.mp4(\?\S*)?$/i.test(src)) return;
-        const v = document.createElement('video');
-        v.src = src.includes('#t=') ? src : src + '#t=0.5';
-        v.preload = 'metadata';
-        v.muted = true;
-        v.playsInline = true;
-        v.setAttribute('playsinline', '');
-        v.setAttribute('webkit-playsinline', '');
-        media.prepend(v);
+
         media.addEventListener('click', () => {
             if (media.classList.contains('playing')) return;
             media.classList.add('playing');
+            const v = mountPosterVideo(media, true);
+            if (!v) return;
             v.muted = false;
             v.controls = true;
+            if (v.currentTime > 0 && v.currentTime <= 1) {
+                try { v.currentTime = 0; } catch (err) {}
+            }
             const p = v.play();
             if (p && p.catch) p.catch(() => {});
-            track('video_play', { tipo: 'depoimento' });
+            if (typeof track === 'function') track('video_play', { tipo: 'depoimento' });
         });
     });
+
+    let depoInit = false;
+    const initDepoPosters = () => {
+        if (depoInit || !depoMedias.length) return;
+        depoInit = true;
+        if ('IntersectionObserver' in window) {
+            const vObs = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        mountPosterVideo(entry.target, false);
+                        vObs.unobserve(entry.target);
+                    }
+                });
+            }, { rootMargin: '400px 0px' });
+            depoMedias.forEach(m => vObs.observe(m));
+        } else {
+            depoMedias.forEach(m => mountPosterVideo(m, false));
+        }
+    };
+    if (window.scrollY > 40) {
+        initDepoPosters();
+    } else {
+        window.addEventListener('scroll', initDepoPosters, { once: true, passive: true });
+        window.addEventListener('pointerdown', initDepoPosters, { once: true, passive: true });
+    }
 
     /* ========================================================
        Máscara de telefone
        ======================================================== */
     const maskTel = e => {
         let v = e.target.value.replace(/\D/g, '').slice(0, 11);
-        if (v.length > 6) v = `(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;
-        else if (v.length > 2) v = `(${v.slice(0,2)}) ${v.slice(2)}`;
+        if (v.length > 6) v = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
+        else if (v.length > 2) v = `(${v.slice(0, 2)}) ${v.slice(2)}`;
         else if (v.length > 0) v = `(${v}`;
         e.target.value = v;
     };
@@ -289,7 +337,7 @@ document.addEventListener('DOMContentLoaded', () => {
        ======================================================== */
     const QUEUE_KEY = 'faveni_lead_queue';
     const qRead = () => { try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); } catch (e) { return []; } };
-    const qWrite = list => { try { localStorage.setItem(QUEUE_KEY, JSON.stringify(list.slice(-20))); } catch (e) {} };
+    const qWrite = list => { try { localStorage.setItem(QUEUE_KEY, JSON.stringify(list.slice(-20))); } catch (e) { } };
 
     const postLead = (url, body) =>
         fetch(url, {
@@ -348,7 +396,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const list = JSON.parse(localStorage.getItem('faveni_leads') || '[]');
             list.push(data);
             localStorage.setItem('faveni_leads', JSON.stringify(list.slice(-50)));
-        } catch (e) {}
+        } catch (e) { }
         const q = qRead();
         q.push({ lead: data, done: [] });
         qWrite(q);
@@ -374,7 +422,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     popupId = Number(parsed.id) || parsed.id;
                     popupHash = href;
                 }
-            } catch (err) {}
+            } catch (err) { }
         } else if (window.FAVENI_POPUP_ID) {
             popupId = window.FAVENI_POPUP_ID;
             const b64 = btoa(JSON.stringify({ id: String(popupId), toggle: false }));
@@ -390,7 +438,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 elementorProFrontend.modules.popup.showPopup({ id: popupId });
                 return;
             }
-        } catch (err) {}
+        } catch (err) { }
 
         // Fallback nativo de URL dinâmica do Elementor Pro
         if (window.location.hash !== popupHash) {

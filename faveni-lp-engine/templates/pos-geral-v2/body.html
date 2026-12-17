@@ -1,0 +1,665 @@
+<style>
+/* ============================================================
+   POS-GERAL V2 — variante de teste (tráfego pago)
+   - Hero 3 colunas com vídeo (texto | vídeo | formulário)
+   - Prova social acima da dobra + faixa de 4 benefícios
+   - Responsivo do hero corrigido (1 coluna no mobile)
+   ============================================================ */
+#kw-slot { color: var(--forest); }
+
+.hero-social {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    align-self: flex-start;
+    max-width: 100%;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    padding: 8px 16px;
+    margin: 0 0 18px;
+    box-shadow: 0 10px 24px -20px rgba(0,0,0,.7);
+}
+.hero-social-stars {
+    color: var(--gold);
+    font-size: .88rem;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+.hero-social p {
+    font-size: .82rem;
+    line-height: 1.35;
+    color: var(--text-soft);
+}
+.hero-social b { color: var(--ink); font-weight: 700; }
+
+.benefit-strip {
+    background: var(--paper);
+    border-block: 1px solid var(--line);
+    padding: 26px 0;
+}
+.benefit-strip-inner {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+.bs-item { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.bs-icon {
+    width: 44px; height: 44px; min-width: 44px;
+    border-radius: 50%;
+    background: var(--cream);
+    border: 1.5px solid rgba(201,161,63,.55);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.15rem;
+}
+.bs-item b {
+    display: block;
+    font-family: 'Archivo', sans-serif;
+    font-size: .92rem; font-weight: 800;
+    color: var(--forest);
+    line-height: 1.2;
+}
+.bs-item small {
+    display: block;
+    font-size: .76rem;
+    color: var(--text-soft);
+    margin-top: 3px;
+}
+
+.nav-cta {
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--green);
+    color: #fff !important;
+    padding: 12px 22px;
+    border-radius: 100px;
+    font-size: .78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    white-space: nowrap;
+    box-shadow: 0 10px 24px -10px rgba(26,158,77,.9);
+    transition: background .2s, transform .2s;
+}
+.nav-cta:hover { background: var(--green-dark); transform: translateY(-50%) translateY(-2px); }
+
+/* ---------- HERO RESPONSIVO ---------- */
+@media (max-width: 1080px) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: 36px; }
+    .hero-center { display: none; }
+}
+@media (max-width: 768px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 26px; }
+    .hero-left { order: 1; min-height: 0; }
+    .hero-right { order: 2; min-height: 0; }
+    .hero-center { display: block; order: 3; }
+    .hero-stats { flex-wrap: wrap; gap: 18px 24px; max-width: 100%; }
+    .video-frame { position: relative; aspect-ratio: 16 / 9; }
+    .video-frame::before, .video-frame::after { display: none; }
+    .nav-cta { display: none; }
+}
+@media (max-width: 640px) {
+    .benefit-strip-inner { grid-template-columns: repeat(2, 1fr); gap: 16px 18px; }
+    .bs-icon { width: 38px; height: 38px; min-width: 38px; font-size: 1rem; }
+    .bs-item b { font-size: .84rem; }
+    .bs-item small { font-size: .72rem; }
+    .hero-social { border-radius: 16px; padding: 10px 14px; }
+    .hero-social p { font-size: .78rem; }
+}
+@media (min-width: 641px) and (max-width: 1080px) {
+    .benefit-strip-inner { grid-template-columns: repeat(2, 1fr); gap: 18px 24px; }
+}
+
+/* ---------- PERFORMANCE MOBILE & ANIMAÇÕES COMPOSTAS ---------- */
+#depoimentos, #faq, .areas-section {
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 600px;
+}
+@media (max-width: 768px) {
+    .video-frame .play-btn::after,
+    .bf-orb,
+    .bf-badge-pulse,
+    .offer-badge::after,
+    .btn-submit.open-popup-trigger::after,
+    .bf-gold-bar,
+    .form-card::before {
+        animation: none !important;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .trust-track, .video-frame .play-btn::after, .bf-orb { animation: none !important; }
+}
+</style>
+
+
+<div class="topbar">
+    <button class="topbar-arrow" id="promo-prev" aria-label="Anterior">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <p id="promo-text">Mais de 1.000 opções de pós-graduação online com nota máxima no MEC</p>
+    <button class="topbar-arrow" id="promo-next" aria-label="Próximo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+</div>
+
+<!-- NAV -->
+<header class="nav" id="navbar">
+    <div class="wrap nav-inner">
+        <a href="#" class="logo">
+            <img src="{{ASSET_URL}}/img/logo-header.png" alt="Grupo Educacional Faveni" width="440" height="164" decoding="async">
+        </a>
+        <a href="#elementor-action:action=popup:open&settings=eyJpZCI6IjM2NDEiLCJ0b2dnbGUiOmZhbHNlfQ==" class="nav-cta open-popup-trigger">Garantir minha vaga</a>
+    </div>
+</header>
+
+<!-- HERO: TEXTO | VÍDEO INSTITUCIONAL | FORMULÁRIO -->
+<section class="hero">
+    <div class="wrap hero-grid">
+
+        <!-- 1. TEXTO PRINCIPAL -->
+        <div class="hero-left">
+            <div class="hero-badges">
+                <span class="hero-pill">Pós-Graduação Online Faveni</span>
+                <span class="offer-badge">+1.000 Cursos EAD</span>
+            </div>
+            <h1><span id="kw-slot">Pós-Graduação e MBA</span> 100% Online</h1>
+
+            <!-- Prova social acima da dobra -->
+            <div class="hero-social">
+                <span class="hero-social-stars">★★★★★</span>
+                <p><b>“Super indico!”</b> — Maria da Conceição, aluna de Pós-Graduação Faveni</p>
+            </div>
+
+            <p class="hero-sub">Acelere sua carreira na maior instituição de pós-graduação EAD do Brasil. Certificado reconhecido pelo MEC com nota máxima, sem TCC e no seu ritmo.</p>
+
+            <div class="hero-stats">
+                <div class="stat">
+                    <strong>Reconhecido pelo <em>MEC</em></strong>
+                    <span class="stars">★★★★★ Nota Máxima</span>
+                </div>
+                <div class="stat">
+                    <strong>Conclusão a partir de <em>6 meses</em></strong>
+                    <span class="stat-note">100% online · Sem TCC</span>
+                </div>
+            </div>
+
+            <div class="hero-proof">
+                <div class="avatars">
+                    <span>GF</span><span>MA</span><span>JL</span><span>RC</span>
+                </div>
+                <p>Mais de <b>500 mil</b> alunos formados em todo o Brasil</p>
+            </div>
+        </div>
+
+        <!-- 2. VÍDEO INSTITUCIONAL -->
+        <div class="hero-center">
+            <div class="video-frame" data-youtube="CsZJABaeRPE">
+                <img src="https://i.ytimg.com/vi/CsZJABaeRPE/maxresdefault.jpg" alt="Conheça a Pós-Graduação Faveni" width="1280" height="720" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/CsZJABaeRPE/hqdefault.jpg'">
+                <button class="play-btn" aria-label="Assistir vídeo institucional">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- 3. FORMULÁRIO / POPUP (Elementor Pro — shortcode 3641) -->
+        <div class="hero-right" id="form">
+            <div class="form-card">
+                <div class="form-card-head">
+                    <span class="form-badge">Condições Especiais</span>
+                    <h2>Escolha sua pós-graduação</h2>
+                    <p class="form-offer">+1.000 Cursos · Reconhecida pelo MEC</p>
+                </div>
+                <div class="form-benefits-list">
+                    <div class="f-benefit"><span>✓</span> 100% online — estude onde e quando quiser</div>
+                    <div class="f-benefit"><span>✓</span> Conclusão rápida a partir de 6 meses</div>
+                    <div class="f-benefit"><span>✓</span> Certificado nota máxima (5) no MEC</div>
+                    <div class="f-benefit"><span>✓</span> Sem TCC obrigatório</div>
+                </div>
+                <a href="#elementor-action:action=popup:open&settings=eyJpZCI6IjM2NDEiLCJ0b2dnbGUiOmZhbHNlfQ==" class="btn-submit open-popup-trigger">
+                    Consultar Cursos e Vagas →
+                </a>
+                <p class="form-note">🔒 Atendimento rápido · Consulte bolsas disponíveis</p>
+                <div class="elform">[elementor-template id="3641"]</div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- FAIXA DE BENEFÍCIOS (4 diferenciais logo após o hero) -->
+<section class="benefit-strip">
+    <div class="wrap benefit-strip-inner">
+        <div class="bs-item">
+            <span class="bs-icon">🎓</span>
+            <div><b>100% online</b><small>Aulas e provas 24h</small></div>
+        </div>
+        <div class="bs-item">
+            <span class="bs-icon">⚡</span>
+            <div><b>Conclusão em 6 meses</b><small>No seu próprio ritmo</small></div>
+        </div>
+        <div class="bs-item">
+            <span class="bs-icon">🛡️</span>
+            <div><b>Nota máxima no MEC</b><small>Certificado válido nacional</small></div>
+        </div>
+        <div class="bs-item">
+            <span class="bs-icon">📄</span>
+            <div><b>Sem TCC</b><small>Prático, sem monografia</small></div>
+        </div>
+    </div>
+</section>
+
+<!-- TRUST MARQUEE -->
+<section class="trust">
+    <div class="trust-track">
+        <div class="trust-items">
+            <span>+1.000 opções de pós</span><i>◆</i>
+            <span>100% online</span><i>◆</i>
+            <span>+500.000 alunos</span><i>◆</i>
+            <span>Nota máxima no MEC</span><i>◆</i>
+            <span>Sem TCC</span><i>◆</i>
+            <span>Conclusão a partir de 6 meses</span><i>◆</i>
+            <span>350 polos no Brasil</span><i>◆</i>
+            <span>+1.000 opções de pós</span><i>◆</i>
+            <span>100% online</span><i>◆</i>
+            <span>+500.000 alunos</span><i>◆</i>
+            <span>Nota máxima no MEC</span><i>◆</i>
+            <span>Sem TCC</span><i>◆</i>
+            <span>Conclusão a partir de 6 meses</span><i>◆</i>
+            <span>350 polos no Brasil</span><i>◆</i>
+        </div>
+    </div>
+</section>
+
+<!-- SEÇÃO 01: PROVA SOCIAL -->
+<section class="section" id="depoimentos">
+    <div class="wrap">
+        <div class="sec-head">
+            <span class="sec-index">01 — Histórias de Sucesso</span>
+            <h2>Quem estudou na Faveni, recomenda</h2>
+            <p>Veja os relatos em vídeo de profissionais que conquistaram seu certificado e transformaram suas carreiras.</p>
+        </div>
+
+        <div class="carousel depo-carousel" data-carousel>
+            <div class="carousel-track">
+                <article class="vquote">
+                    <div class="vquote-media" data-video="https://pos.faveni.edu.br/wp-content/uploads/2026/06/WhatsApp-Video-2026-06-11-at-14.55.56.mp4">
+                        <button class="vquote-play" aria-label="Assistir depoimento">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                        </button>
+                        <span class="vquote-tag">▶ Depoimento em vídeo</span>
+                    </div>
+                    <div class="vquote-body">
+                        <div class="stars">★★★★★</div>
+                        <p>Eu super indico! Conteúdo excelente e atendimento maravilhoso. Concluí minha pós no tempo que precisava.</p>
+                        <div class="quote-author">
+                            <div><b>Maria da Conceição</b><small>Aluna de Pós-Graduação Faveni</small></div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="vquote">
+                    <div class="vquote-media" data-video="https://pos.faveni.edu.br/wp-content/uploads/2026/06/WhatsApp-Video-2026-06-11-at-14.55.57-1.mp4">
+                        <button class="vquote-play" aria-label="Assistir depoimento">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                        </button>
+                        <span class="vquote-tag">▶ Depoimento em vídeo</span>
+                    </div>
+                    <div class="vquote-body">
+                        <div class="stars">★★★★★</div>
+                        <p>Amei! Certificado tudo certinho da minha pós. Super recomendo para quem quer agilidade e qualidade.</p>
+                        <div class="quote-author">
+                            <div><b>Janília Lima</b><small>Aluna de Pós-Graduação Faveni</small></div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="vquote">
+                    <div class="vquote-media" data-video="https://pos.faveni.edu.br/wp-content/uploads/2026/06/WhatsApp-Video-2026-06-11-at-14.55.57-2.mp4">
+                        <button class="vquote-play" aria-label="Assistir depoimento">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                        </button>
+                        <span class="vquote-tag">▶ Depoimento em vídeo</span>
+                    </div>
+                    <div class="vquote-body">
+                        <div class="stars">★★★★★</div>
+                        <p>Muito bom! Plataforma fácil e rápida. Já é a minha segunda pós na Faveni e recomendo para todos.</p>
+                        <div class="quote-author">
+                            <div><b>Ana Souza</b><small>Aluna de Pós-Graduação Faveni</small></div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="vquote">
+                    <div class="vquote-media" data-video="https://pos.faveni.edu.br/wp-content/uploads/2026/06/WhatsApp-Video-2026-06-11-at-14.55.58-1.mp4">
+                        <button class="vquote-play" aria-label="Assistir depoimento">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                        </button>
+                        <span class="vquote-tag">▶ Depoimento em vídeo</span>
+                    </div>
+                    <div class="vquote-body">
+                        <div class="stars">★★★★★</div>
+                        <p>Facilidade para estudar nos horários livres e certificado válido para pontuar no concurso. Vale muito a pena!</p>
+                        <div class="quote-author">
+                            <div><b>Roberto Carvalho</b><small>Aluno de Pós-Graduação Faveni</small></div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <button class="carousel-btn carousel-prev" aria-label="Depoimento anterior">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button class="carousel-btn carousel-next" aria-label="Próximo depoimento">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- SEÇÃO 02: VANTAGENS INSTITUCIONAIS -->
+<section class="section" id="beneficios">
+    <div class="wrap">
+        <div class="sec-head">
+            <span class="sec-index">02 — Vantagens Faveni</span>
+            <h2>Por que escolher a Faveni para sua pós?</h2>
+            <p>Flexibilidade real, agilidade no diploma e qualidade acadêmica nota máxima no MEC.</p>
+        </div>
+
+        <div class="cards-3">
+            <article class="card reveal">
+                <span class="card-num">01</span>
+                <h3>Sem TCC</h3>
+                <p>Conclua sua pós com agilidade. Foque 100% no aprendizado prático e receba seu certificado com respaldo do MEC sem precisar produzir trabalho de conclusão.</p>
+                <a href="#elementor-action:action=popup:open&settings=eyJpZCI6IjM2NDEiLCJ0b2dnbGUiOmZhbHNlfQ==" class="card-link open-popup-trigger">Escolher curso →</a>
+            </article>
+
+            <article class="card card-featured reveal">
+                <span class="card-flag">Mais Procurado</span>
+                <span class="card-num">02</span>
+                <h3>Conclusão a partir de 6 meses</h3>
+                <p>Metodologia flexível 100% digital: avance nos módulos no seu ritmo, realize as avaliações online e emita seu certificado a partir de 6 meses.</p>
+                <a href="#elementor-action:action=popup:open&settings=eyJpZCI6IjM2NDEiLCJ0b2dnbGUiOmZhbHNlfQ==" class="card-link open-popup-trigger">Falar com consultor →</a>
+            </article>
+
+            <article class="card reveal">
+                <span class="card-num">03</span>
+                <h3>Nota máxima no MEC</h3>
+                <p>Instituição credenciada com conceito máximo (5 estrelas). Certificados aceitos para concursos públicos, progressão funcional e mercado de trabalho em todo o Brasil.</p>
+                <a href="#elementor-action:action=popup:open&settings=eyJpZCI6IjM2NDEiLCJ0b2dnbGUiOmZhbHNlfQ==" class="card-link open-popup-trigger">Garantir bolsa →</a>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- SEÇÃO 03: ÁREAS DO CONHECIMENTO & CURSOS MAIS PROCURADOS -->
+<section class="section section-alt" id="areas">
+    <div class="wrap">
+        <div class="sec-head">
+            <span class="sec-index">03 — Portfólio de Cursos</span>
+            <h2>Conheça as principais áreas de especialização</h2>
+            <p>Mais de 1.000 opções em diversas áreas para você dar o salto profissional que precisa.</p>
+        </div>
+
+        <!-- Grade de Áreas -->
+        <div class="areas-grid">
+
+            <!-- 1. Educação -->
+            <div class="area-card reveal">
+                <div>
+                    <div class="area-card-header">
+                        <div class="area-icon-wrap">🎓</div>
+                        <span class="area-badge">+250 Cursos</span>
+                    </div>
+                    <h3>Educação & Pedagogia</h3>
+                    <p class="area-desc">Cursos com alta pontuação para concursos públicos e progressão na carreira docente.</p>
+                    <ul class="area-courses">
+                        <li>Psicopedagogia Institucional e Clínica</li>
+                        <li>Educação Especial e Inclusiva</li>
+                        <li>Neuropsicopedagogia Clínica</li>
+                        <li>Gestão Escolar e Coordenação Pedagógica</li>
+                        <li>Alfabetização e Letramento</li>
+                    </ul>
+                </div>
+                <a href="#elementor-action:action=popup:open&settings=eyJpZCI6IjM2NDEiLCJ0b2dnbGUiOmZhbHNlfQ==" class="area-btn open-popup-trigger">Ver cursos de Educação →</a>
+            </div>
+
+            <!-- 2. Saúde -->
+            <div class="area-card reveal">
+                <div>
+                    <div class="area-card-header">
+                        <div class="area-icon-wrap">⚕️</div>
+                        <span class="area-badge">+180 Cursos</span>
+                    </div>
+                    <h3>Saúde & Enfermagem</h3>
+                    <p class="area-desc">Capacitação aprofundada para atuação em hospitais, clínicas, saúde pública e gestão.</p>
+                    <ul class="area-courses">
+                        <li>Enfermagem do Trabalho</li>
+                        <li>UTI e Urgência e Emergência</li>
+                        <li>Saúde Pública com Ênfase em PSF</li>
+                        <li>Auditoria em Serviços de Saúde</li>
+                        <li>Farmácia Clínica e Hospitalar</li>
+                    </ul>
+                </div>
+                <a href="#elementor-action:action=popup:open&settings=eyJpZCI6IjM2NDEiLCJ0b2dnbGUiOmZhbHNlfQ==" class="area-btn open-popup-trigger">Ver cursos de Saúde →</a>
+            </div>
+
+            <!-- 3. Gestão e Negócios -->
+            <div class="area-card reveal">
+                <div>
+                    <div class="area-card-header">
+                        <div class="area-icon-wrap">💼</div>
+                        <span class="area-badge">+200 Cursos</span>
+                    </div>
+                    <h3>Gestão, Negócios & MBAs</h3>
+                    <p class="area-desc">Desenvolva visão estratégica, liderança e habilidades gerenciais para o mercado corporativo.</p>
+                    <ul class="area-courses">
+                        <li>MBA em Gestão Estratégica de Pessoas e RH</li>
+                        <li>MBA em Finanças, Auditoria e Controladoria</li>
+                        <li>MBA em Gestão Pública</li>
+                        <li>MBA em Marketing e Vendas</li>
+                        <li>MBA em Logística e Supply Chain</li>
+                    </ul>
+                </div>
+                <a href="#elementor-action:action=popup:open&settings=eyJpZCI6IjM2NDEiLCJ0b2dnbGUiOmZhbHNlfQ==" class="area-btn open-popup-trigger">Ver MBAs e Gestão →</a>
+            </div>
+
+            <!-- 4. Direito -->
+            <div class="area-card reveal">
+                <div>
+                    <div class="area-card-header">
+                        <div class="area-icon-wrap">⚖️</div>
+                        <span class="area-badge">+120 Cursos</span>
+                    </div>
+                    <h3>Direito & Legislação</h3>
+                    <p class="area-desc">Atualização jurídica de alto nível para advogados, assessores e servidores públicos.</p>
+                    <ul class="area-courses">
+                        <li>Direito do Trabalho e Processo do Trabalho</li>
+                        <li>Direito Previdenciário e Prática Previdenciária</li>
+                        <li>Direito Penal e Processo Penal</li>
+                        <li>Direito Tributário e Compliance Fiscal</li>
+                        <li>Direito Administrativo e Gestão Pública</li>
+                    </ul>
+                </div>
+                <a href="#elementor-action:action=popup:open&settings=eyJpZCI6IjM2NDEiLCJ0b2dnbGUiOmZhbHNlfQ==" class="area-btn open-popup-trigger">Ver cursos de Direito →</a>
+            </div>
+
+            <!-- 5. Psicologia e Comportamento -->
+            <div class="area-card reveal">
+                <div>
+                    <div class="area-card-header">
+                        <div class="area-icon-wrap">🧠</div>
+                        <span class="area-badge">+90 Cursos</span>
+                    </div>
+                    <h3>Psicologia & Comportamento</h3>
+                    <p class="area-desc">Métodos e abordagens científicas para atuação clínica, institucional e educacional.</p>
+                    <ul class="area-courses">
+                        <li>ABA — Análise do Comportamento Aplicada</li>
+                        <li>Terapia Cognitivo-Comportamental (TCC)</li>
+                        <li>Neurociência Aplicada ao Desenvolvimento</li>
+                        <li>Psicologia Organizacional e do Trabalho</li>
+                        <li>Psicopatologia e Saúde Mental</li>
+                    </ul>
+                </div>
+                <a href="#elementor-action:action=popup:open&settings=eyJpZCI6IjM2NDEiLCJ0b2dnbGUiOmZhbHNlfQ==" class="area-btn open-popup-trigger">Ver cursos de Psicologia →</a>
+            </div>
+
+            <!-- 6. Tecnologia & Engenharia -->
+            <div class="area-card reveal">
+                <div>
+                    <div class="area-card-header">
+                        <div class="area-icon-wrap">💻</div>
+                        <span class="area-badge">+100 Cursos</span>
+                    </div>
+                    <h3>Tecnologia, Inovação & Eng.</h3>
+                    <p class="area-desc">Domine as competências mais demandadas pela era dos dados, automação e inteligência artificial.</p>
+                    <ul class="area-courses">
+                        <li>Inteligência Artificial e Big Data</li>
+                        <li>Segurança da Informação e Cibersegurança</li>
+                        <li>Engenharia de Segurança do Trabalho</li>
+                        <li>Gestão da Tecnologia da Informação</li>
+                        <li>Perícia e Auditoria Ambiental</li>
+                    </ul>
+                </div>
+                <a href="#elementor-action:action=popup:open&settings=eyJpZCI6IjM2NDEiLCJ0b2dnbGUiOmZhbHNlfQ==" class="area-btn open-popup-trigger">Ver cursos de TI e Eng. →</a>
+            </div>
+
+        </div>
+
+        <!-- Banner de busca personalizada -->
+        <div class="area-cta-banner reveal">
+            <div>
+                <h4>Não encontrou o seu curso exato na lista?</h4>
+                <p>Temos mais de 1.000 especializações e MBAs disponíveis. Fale com um consultor educacional e consulte a grade completa do curso que você deseja.</p>
+            </div>
+            <a href="#elementor-action:action=popup:open&settings=eyJpZCI6IjM2NDEiLCJ0b2dnbGUiOmZhbHNlfQ==" class="btn btn-gold open-popup-trigger">
+                Consultar Todos os Cursos
+            </a>
+        </div>
+
+        <!-- Resumo do Modelo Acadêmico Faveni -->
+        <div style="margin-top: 48px;">
+            <dl class="course-facts">
+                <div><dt>Portfólio</dt><dd>+1.000 opções de especializações e MBAs</dd></div>
+                <div><dt>Modalidade</dt><dd>100% online (EAD), aulas disponíveis 24h</dd></div>
+                <div><dt>Conclusão</dt><dd>A partir de 6 meses no seu próprio ritmo</dd></div>
+                <div><dt>Titulação</dt><dd>Pós-graduação lato sensu e MBA</dd></div>
+                <div><dt>TCC</dt><dd>Sem TCC obrigatório</dd></div>
+                <div><dt>Reconhecimento</dt><dd>Credenciado pelo MEC com Nota Máxima (5)</dd></div>
+                <div><dt>Pré-requisito</dt><dd>Diploma de graduação em qualquer área</dd></div>
+                <div><dt>Polos de Apoio</dt><dd>Mais de 350 polos em todo o Brasil</dd></div>
+            </dl>
+        </div>
+
+    </div>
+</section>
+
+<!-- SEÇÃO: NÚMEROS FAVENI -->
+<section class="numbers">
+    <div class="wrap numbers-inner">
+        <div class="numbers-big" data-target="500000">0</div>
+        <h2>alunos já formados pelo Grupo Faveni</h2>
+        <p>A maior e mais confiável rede de pós-graduação EAD para impulsionar a sua trajetória profissional.</p>
+        <a href="#elementor-action:action=popup:open&settings=eyJpZCI6IjM2NDEiLCJ0b2dnbGUiOmZhbHNlfQ==" class="btn btn-gold open-popup-trigger">Falar com um consultor</a>
+    </div>
+</section>
+
+<!-- SEÇÃO: CTA INTERMEDIÁRIO -->
+<section class="cta-band">
+    <div class="wrap cta-inner">
+        <div>
+            <span class="sec-index sec-index-light">Matrículas Abertas</span>
+            <h2>Pronto para escolher o curso certo para seu futuro?</h2>
+            <p>Fale agora com nossos consultores e confira os valores especiais e condições de matrícula.</p>
+        </div>
+        <a href="#elementor-action:action=popup:open&settings=eyJpZCI6IjM2NDEiLCJ0b2dnbGUiOmZhbHNlfQ==" class="btn btn-light open-popup-trigger">Falar com consultor</a>
+    </div>
+</section>
+
+<!-- SEÇÃO 04: PERGUNTAS FREQUENTES (FAQ) -->
+<section class="section section-alt" id="faq">
+    <div class="wrap wrap-narrow">
+        <div class="sec-head">
+            <span class="sec-index">04 — Dúvidas frequentes</span>
+            <h2>Tudo o que você precisa saber sobre a Pós Faveni</h2>
+        </div>
+
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-q"><span>Quais áreas e cursos de pós-graduação a Faveni oferece?</span><i>+</i></button>
+                <div class="faq-a"><p>A Faveni possui mais de 1.000 opções de especializações e MBAs nas áreas de Educação, Saúde, Gestão, Negócios, Direito, Psicologia, Tecnologia, Engenharia, Agronomia e Serviço Social. Nossos consultores ajudam você a escolher o curso ideal para sua trajetória.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q"><span>Os cursos são devidamente reconhecidos pelo MEC?</span><i>+</i></button>
+                <div class="faq-a"><p>Sim! O Grupo Educacional Faveni é credenciado pelo Ministério da Educação (MEC) com a nota máxima (conceito 5). Nossos certificados são válidos em todo o território nacional, aceitos para concursos públicos, processos seletivos e pontuação de títulos.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q"><span>Em quanto tempo posso concluir a minha pós-graduação?</span><i>+</i></button>
+                <div class="faq-a"><p>A partir de 6 meses! Como o modelo é 100% online e flexível, você estuda na sua própria velocidade. Conforme você avança nas disciplinas e avaliações, pode emitir seu certificado a partir do 6º mês.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q"><span>É obrigatório fazer TCC (Trabalho de Conclusão de Curso)?</span><i>+</i></button>
+                <div class="faq-a"><p>Não! De acordo com a Resolução CNE/CES nº 01/2018 do MEC, o TCC é opcional e, na Faveni, os cursos são estruturados sem TCC. Você conclui toda a grade curricular de forma muito mais rápida, direta e focada na prática profissional.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q"><span>Posso fazer pós em uma área diferente da minha graduação?</span><i>+</i></button>
+                <div class="faq-a"><p>Sim! O único pré-requisito é possuir um diploma de graduação (bacharelado, licenciatura ou tecnólogo) reconhecido pelo MEC. Você pode se especializar tanto na sua área de formação original quanto direcionar sua carreira para novos mercados em ascensão.</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="wrap footer-grid">
+        <div class="footer-brand">
+            <img src="{{ASSET_URL}}/img/logo-footer.png" alt="Grupo Educacional Faveni" class="footer-logo" width="440" height="248" loading="lazy" decoding="async">
+            <p>Vasta experiência no segmento educacional, com mais de 500 mil alunos formados e 350 polos espalhados por todo o Brasil.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Estudante</h4>
+            <a href="#">Políticas de Privacidade</a>
+            <a href="#">Termos de Uso</a>
+        </div>
+        <div class="footer-col">
+            <h4>Institucional</h4>
+            <a href="#">Início</a>
+            <a href="#beneficios">Vantagens</a>
+            <a href="#areas">Áreas de Cursos</a>
+            <a href="#faq">Dúvidas</a>
+        </div>
+        <div class="footer-col">
+            <h4>Redes Sociais</h4>
+            <div class="footer-social">
+                <a href="#" aria-label="Facebook"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+                <a href="#" aria-label="Instagram"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+                <a href="#" aria-label="YouTube"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.43z"/><polygon points="9.75,15.02 15.5,11.75 9.75,8.48" fill="#0c1210"/></svg></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>Copyright © 2026 Faveni | Todos os direitos reservados</p>
+    </div>
+</footer>
+
+
+<!-- Botão flutuante WhatsApp abrindo formulário popup -->
+<a href="#elementor-action:action=popup:open&settings=eyJpZCI6IjM2NDEiLCJ0b2dnbGUiOmZhbHNlfQ==" class="wpp open-popup-trigger" id="wpp-btn" aria-label="Falar no WhatsApp" title="Falar no WhatsApp">
+    <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- Barra CTA inferior Sticky -->
+<div class="sticky-cta" id="sticky-cta">
+    <div class="wrap sticky-cta-inner">
+        <div class="sticky-cta-text">
+            <span class="sticky-cta-icon">
+                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </span>
+            <p>
+                <strong>Fale com um especialista em pós-graduação!</strong>
+                <small>Consulte o catálogo de cursos e garanta sua vaga</small>
+            </p>
+        </div>
+        <a href="#elementor-action:action=popup:open&settings=eyJpZCI6IjM2NDEiLCJ0b2dnbGUiOmZhbHNlfQ==" class="sticky-cta-btn open-popup-trigger">Falar com especialista</a>
+    </div>
+</div>
