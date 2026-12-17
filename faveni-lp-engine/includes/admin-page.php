@@ -281,7 +281,11 @@ function faveni_lp_render_admin_page() {
                                 </div>
                             </td>
                             <td>
-                                <code>#<?php echo (int) $lp['popup_id']; ?></code>
+                                <?php if ( ! empty( $lp['popup_id'] ) ) : ?>
+                                    <code>#<?php echo (int) $lp['popup_id']; ?></code>
+                                <?php else : ?>
+                                    <span style="color:#787c82;">—</span>
+                                <?php endif; ?>
                             </td>
                             <td>
                                 <?php if ( ! empty( $usage[ $slug ] ) ) : ?>

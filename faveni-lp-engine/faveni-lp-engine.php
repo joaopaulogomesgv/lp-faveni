@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Faveni LP Engine — Performance, Shortcodes & LGPD
  * Description:       Serve as Landing Pages de alta conversão do Grupo Educacional Faveni via shortcode com otimização extrema mobile (LCP/CLS/TBT), compatibilidade total com Elementor Pro (Popups e Formulários), preservação de UTMs e controle LGPD.
- * Version:           1.3.0
+ * Version:           1.6.0
  * Author:            Grupo Educacional Faveni
  * Requires at least: 6.0
  * Requires PHP:      7.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'FAVENI_LP_VERSION', '1.3.0' );
+define( 'FAVENI_LP_VERSION', '1.6.0' );
 define( 'FAVENI_LP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FAVENI_LP_URL', plugin_dir_url( __FILE__ ) );
 define( 'FAVENI_LP_OPTION', 'faveni_lp_engine_settings' );
@@ -23,6 +23,13 @@ define( 'FAVENI_LP_OPTION', 'faveni_lp_engine_settings' );
  */
 function faveni_lp_get_catalog() {
     return array(
+        'v1' => array(
+            'title'    => 'Pós-Graduação V1 (Banner Principal + Mapa Brasil)',
+            'category' => 'Catálogo Geral',
+            'popup_id' => 3641,
+            'lcp_url'  => 'https://favenimatriculas.com.br/wp-content/uploads/2025/11/BANNER-NEW2-.png',
+            'notes'    => 'LP V1 com banner principal, cronômetro, mapa interativo do Brasil e depoimentos.',
+        ),
         'pos-geral' => array(
             'title'    => 'Pós-Graduação Geral (+1.000 Cursos)',
             'category' => 'Catálogo Geral',
@@ -92,6 +99,13 @@ function faveni_lp_get_catalog() {
             'popup_id' => 3597,
             'lcp_url'  => 'https://i.ytimg.com/vi/CsZJABaeRPE/maxresdefault.jpg',
             'notes'    => 'Segunda Graduação EAD Faveni.',
+        ),
+        'obrigado' => array(
+            'title'    => 'Página de Obrigado (Pós-Cadastro)',
+            'category' => 'Conversão',
+            'popup_id' => 0,
+            'lcp_url'  => '',
+            'notes'    => 'Confirmação pós-formulário com próximos passos, credenciais MEC e evento dataLayer (faveni_thank_you).',
         ),
     );
 }
