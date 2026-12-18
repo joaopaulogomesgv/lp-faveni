@@ -116,9 +116,9 @@ const __initFaveniLP = () => {
             const h = Math.floor(diff / 3600);
             const m = Math.floor((diff % 3600) / 60);
             const s = diff % 60;
-            cdH.textContent = pad(h);
-            cdM.textContent = pad(m);
-            cdS.textContent = pad(s);
+            if (cdH) cdH.textContent = pad(h);
+            if (cdM) cdM.textContent = pad(m);
+            if (cdS) cdS.textContent = pad(s);
         };
         tickCountdown();
         setInterval(tickCountdown, 1000);

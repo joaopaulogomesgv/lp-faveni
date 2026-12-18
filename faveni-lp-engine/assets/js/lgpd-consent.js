@@ -65,8 +65,8 @@
             '#faveni-lgpd-bar a{color:#e8c96a;text-decoration:underline;}' +
             '.faveni-lgpd-actions{display:flex;gap:8px;flex-shrink:0;}' +
             '.faveni-lgpd-btn{border-radius:8px;padding:8px 14px;font-size:12.5px;font-weight:700;cursor:pointer;border:1px solid transparent;white-space:nowrap;}' +
-            '.faveni-lgpd-accept{background:#1a9e4d;color:#fff;}' +
-            '.faveni-lgpd-accept:hover{background:#158a43;}' +
+            '.faveni-lgpd-accept{background:#117a3a;color:#fff;}' +
+            '.faveni-lgpd-accept:hover{background:#0e6430;}' +
             '.faveni-lgpd-essential{background:transparent;color:#f5f1e6;border-color:rgba(255,255,255,.35);}' +
             '.faveni-lgpd-essential:hover{border-color:#e8c96a;color:#e8c96a;}' +
             '@media(max-width:640px){#faveni-lgpd-bar{flex-direction:column;align-items:stretch;bottom:12px;left:12px;right:12px;padding:12px 14px;}' +

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Faveni LP Engine — Performance, Shortcodes & LGPD
  * Description:       Serve as Landing Pages de alta conversão do Grupo Educacional Faveni via shortcode com otimização extrema mobile (LCP/CLS/TBT), compatibilidade total com Elementor Pro (Popups e Formulários), preservação de UTMs e controle LGPD.
- * Version:           1.6.0
+ * Version:           1.8.0
  * Author:            Grupo Educacional Faveni
  * Requires at least: 6.0
  * Requires PHP:      7.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'FAVENI_LP_VERSION', '1.6.0' );
+define( 'FAVENI_LP_VERSION', '1.8.0' );
 define( 'FAVENI_LP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FAVENI_LP_URL', plugin_dir_url( __FILE__ ) );
 define( 'FAVENI_LP_OPTION', 'faveni_lp_engine_settings' );
@@ -27,8 +27,8 @@ function faveni_lp_get_catalog() {
             'title'    => 'Pós-Graduação V1 (Banner Principal + Mapa Brasil)',
             'category' => 'Catálogo Geral',
             'popup_id' => 3641,
-            'lcp_url'  => 'https://favenimatriculas.com.br/wp-content/uploads/2025/11/BANNER-NEW2-.png',
-            'notes'    => 'LP V1 com banner principal, cronômetro, mapa interativo do Brasil e depoimentos.',
+            'lcp_url'  => 'https://favenimatriculas.com.br/wp-content/webp-express/webp-images/uploads/2025/11/BANNER-NEW2-.png.webp',
+            'notes'    => 'LP V1 com banner principal WebP, cronômetro, mapa interativo do Brasil e depoimentos.',
         ),
         'pos-geral' => array(
             'title'    => 'Pós-Graduação Geral (+1.000 Cursos)',
@@ -306,7 +306,22 @@ add_action( 'wp_enqueue_scripts', function () {
         }
     }
 
-    // 4. Banner LGPD leve + Google Consent Mode v2 (defer, zero CLS)
+    // 4. Máscara de telefone global para formulários e Popups do Elementor Pro (bloqueia letras, defer)
+    $mask_path = FAVENI_LP_DIR . 'assets/js/elementor-tel-mask.js';
+    if ( file_exists( $mask_path ) ) {
+        wp_enqueue_script(
+            'faveni-lp-tel-mask',
+            FAVENI_LP_URL . 'assets/js/elementor-tel-mask.js',
+            array(),
+            FAVENI_LP_VERSION . '.' . filemtime( $mask_path ),
+            array(
+                'in_footer' => true,
+                'strategy'  => 'defer',
+            )
+        );
+    }
+
+    // 5. Banner LGPD leve + Google Consent Mode v2 (defer, zero CLS)
     if ( ! empty( $settings['lgpd_banner'] ) && ! faveni_lp_is_elementor_editor() ) {
         $lgpd_path = FAVENI_LP_DIR . 'assets/js/lgpd-consent.js';
         if ( file_exists( $lgpd_path ) ) {
@@ -336,7 +351,7 @@ add_action( 'wp_enqueue_scripts', function () {
  * Fallback do atributo defer para versões mais antigas do WordPress (< 6.3).
  */
 add_filter( 'script_loader_tag', function ( $tag, $handle ) {
-    if ( in_array( $handle, array( 'faveni-lp-script', 'faveni-lp-lgpd' ), true ) && false === strpos( $tag, 'defer' ) ) {
+    if ( in_array( $handle, array( 'faveni-lp-script', 'faveni-lp-lgpd', 'faveni-lp-tel-mask' ), true ) && false === strpos( $tag, 'defer' ) ) {
         return str_replace( ' src=', ' defer src=', $tag );
     }
     return $tag;
