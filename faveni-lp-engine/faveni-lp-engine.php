@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Faveni LP Engine — Performance, Shortcodes & LGPD
  * Description:       Serve as Landing Pages de alta conversão do Grupo Educacional Faveni via shortcode com otimização extrema mobile (LCP/CLS/TBT), compatibilidade total com Elementor Pro (Popups e Formulários), preservação de UTMs e controle LGPD.
- * Version:           1.8.0
+ * Version:           1.8.1
  * Author:            Grupo Educacional Faveni
  * Requires at least: 6.0
  * Requires PHP:      7.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'FAVENI_LP_VERSION', '1.8.0' );
+define( 'FAVENI_LP_VERSION', '1.8.1' );
 define( 'FAVENI_LP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FAVENI_LP_URL', plugin_dir_url( __FILE__ ) );
 define( 'FAVENI_LP_OPTION', 'faveni_lp_engine_settings' );
