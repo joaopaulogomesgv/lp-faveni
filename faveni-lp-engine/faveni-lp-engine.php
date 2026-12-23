@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Faveni LP Engine — Performance, Shortcodes & LGPD
  * Description:       Serve as Landing Pages de alta conversão do Grupo Educacional Faveni via shortcode com otimização extrema mobile (LCP/CLS/TBT), compatibilidade total com Elementor Pro (Popups e Formulários), preservação de UTMs e controle LGPD.
- * Version:           1.9.0
+ * Version:           2.1.0
  * Author:            Grupo Educacional Faveni
  * Requires at least: 6.0
  * Requires PHP:      7.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'FAVENI_LP_VERSION', '1.9.0' );
+define( 'FAVENI_LP_VERSION', '2.1.0' );
 define( 'FAVENI_LP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FAVENI_LP_URL', plugin_dir_url( __FILE__ ) );
 define( 'FAVENI_LP_OPTION', 'faveni_lp_engine_settings' );
@@ -23,6 +23,20 @@ define( 'FAVENI_LP_OPTION', 'faveni_lp_engine_settings' );
  */
 function faveni_lp_get_catalog() {
     return array(
+        'pos-2027' => array(
+            'title'    => 'Pós-Graduação 2027 (R$ 79,90/mês · Modo Claro/Escuro)',
+            'category' => 'Campanha 2027',
+            'popup_id' => 3641,
+            'lcp_url'  => FAVENI_LP_URL . 'assets/img/capa-video-2027.jpg',
+            'notes'    => 'LP 2027 com onda 3D no mouse, alternância Claro/Escuro, selos MEC Nota 5 / Google / RA1000 e cards visuais.',
+        ),
+        'neuropsicopedagogia-2027' => array(
+            'title'    => 'Neuropsicopedagogia Institucional e Clínica 2027 (750h · R$ 79,90/mês)',
+            'category' => 'Campanha 2027',
+            'popup_id' => 3525,
+            'lcp_url'  => FAVENI_LP_URL . 'assets/img/capa-video-2027.jpg',
+            'notes'    => 'Modelo 2027 (Claro/Escuro + onda 3D) com grade completa validada de 15 disciplinas (750h) e Popup #3525.',
+        ),
         'v1' => array(
             'title'    => 'Pós-Graduação V1 (Banner Principal + Mapa Brasil)',
             'category' => 'Catálogo Geral',
@@ -201,7 +215,9 @@ add_action( 'wp_head', function () {
     $catalog  = faveni_lp_get_catalog();
     $meta     = $catalog[ $slug ];
     $css_file = FAVENI_LP_DIR . 'templates/' . $slug . '/style.min.css';
-    $fonts    = 'https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=optional';
+    $fonts    = in_array( $slug, array( 'pos-2027', 'neuropsicopedagogia-2027' ), true )
+        ? 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=optional'
+        : 'https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=optional';
 
     echo "\n<!-- Faveni LP Engine v" . esc_html( FAVENI_LP_VERSION ) . " (" . esc_html( $slug ) . ") -->\n";
     echo '<link rel="preconnect" href="https://fonts.googleapis.com">' . "\n";
@@ -227,8 +243,14 @@ add_action( 'wp_head', function () {
     }
 
     $css_file = FAVENI_LP_DIR . 'templates/' . $slug . '/style.min.css';
-    $shield   = '.logo img,.nav .logo img,.footer-logo{height:40px!important;width:auto!important;max-height:40px!important;}'
-              . '.video-frame img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center top!important;}'
+    $shield   = '.wp-site-blocks>header,.wp-site-blocks>footer,header.wp-block-template-part,footer.wp-block-template-part,#site-header,#site-footer,.page-header,.wp-block-post-title,.entry-header{display:none!important;}'
+              . '.wp-site-blocks,.wp-site-blocks>main,.entry-content,.wp-block-post-content{padding:0!important;margin:0!important;max-width:none!important;width:100%!important;}'
+              . '.logo img,.nav .logo img,.footer-logo{height:40px!important;width:auto!important;max-height:40px!important;}'
+              . '.brand-link img{height:34px!important;width:auto!important;}'
+              . '.footer-brand img{height:38px!important;width:auto!important;}'
+              . '.video-frame img,.hero-video-card img,.vs-media img{width:100%!important;height:100%!important;object-fit:cover!important;}'
+              . '.video-frame img{object-position:center top!important;}'
+              . '.hero-video-card img{object-position:center 15%!important;}'
               . '.vquote-media video,.vquote-media img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;}';
 
     if ( file_exists( $css_file ) ) {
@@ -392,6 +414,25 @@ add_shortcode( 'faveni_lp', function ( $atts ) {
     $asset_base = untrailingslashit( FAVENI_LP_URL . 'assets' );
     $html       = str_replace( '{{ASSET_URL}}', esc_url( $asset_base ), $html );
 
+    // Substitui placeholders {{WP_MEDIA_ID}} pela URL real da Biblioteca de Mídia do WordPress
+    if ( false !== strpos( $html, '{{WP_MEDIA_' ) ) {
+        $html = preg_replace_callback(
+            '/\{\{WP_MEDIA_(\d+)\}\}/',
+            function ( $m ) use ( $asset_base ) {
+                $id  = absint( $m[1] );
+                $url = wp_get_attachment_image_url( $id, 'large' );
+                if ( ! $url ) {
+                    $url = wp_get_attachment_url( $id );
+                }
+                if ( ! $url ) {
+                    $url = $asset_base . '/img/card-instituicao-2027.jpg';
+                }
+                return esc_url( $url );
+            },
+            $html
+        );
+    }
+
     // Aplica links reais de Política de Privacidade e Termos de Uso (LGPD)
     if ( ! empty( $settings['privacy_url'] ) ) {
         $html = str_replace(
@@ -424,3 +465,21 @@ add_shortcode( 'faveni_lp', function ( $atts ) {
 if ( is_admin() ) {
     require_once FAVENI_LP_DIR . 'includes/admin-page.php';
 }
+
+/**
+ * Usa template Canvas limpo automaticamente em páginas com [faveni_lp]
+ * (remove cabeçalho/menu/título/rodapé do tema WordPress sem precisar do Elementor Canvas).
+ */
+add_filter( 'template_include', function ( $template ) {
+    if ( is_admin() || faveni_lp_is_elementor_editor() ) {
+        return $template;
+    }
+    $slug = faveni_lp_detect_current_slug();
+    if ( '' !== $slug ) {
+        $canvas = FAVENI_LP_DIR . 'includes/canvas-template.php';
+        if ( file_exists( $canvas ) ) {
+            return $canvas;
+        }
+    }
+    return $template;
+}, 99 );

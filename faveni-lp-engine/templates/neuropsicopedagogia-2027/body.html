@@ -1,0 +1,618 @@
+<!-- HEADER CÁPSULA FLUTUANTE COM TOGGLE CLARO / ESCURO -->
+<div class="nav-wrap">
+  <header class="nav-pill">
+    <a href="#topo" class="brand-link" aria-label="Grupo Educacional Faveni">
+      <img class="logo-light" src="{{ASSET_URL}}/img/logo-header.png" alt="Grupo Educacional Faveni" width="220" height="82">
+      <img class="logo-dark" src="{{ASSET_URL}}/img/logo-footer-cropped.png" alt="Grupo Educacional Faveni" width="396" height="136">
+    </a>
+
+    <nav class="nav-links" aria-label="Navegação principal">
+      <a href="#plataforma">Sobre o Curso</a>
+      <a href="#grade">Grade (750h)</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+
+    <div class="nav-right">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro e escuro" title="Alternar tema claro/escuro">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <a href="#grade" class="nav-ghost">Ver grade</a>
+      <a href="#elementor-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjM1MjUiLCJ0b2dnbGUiOmZhbHNlfQ%3D%3D" class="btn-pill-green open-popup-trigger" data-cta="navbar">
+        Iniciar matrícula →
+      </a>
+    </div>
+  </header>
+</div>
+
+<main id="topo">
+
+  <!-- 1. HERO COM ONDA 3D DE PARTÍCULAS + TIPOGRAFIA 2027 + VÍDEO NA BASE -->
+  <section class="hero">
+    <canvas class="wave-canvas" id="waveCanvas" aria-hidden="true"></canvas>
+
+    <div class="hero-top">
+      <h1>
+        Pós-Graduação em
+        <span class="hero-line-2"><span class="kw-rotate" id="kwRotate">Neuropsicopedagogia</span></span>
+      </h1>
+      <p class="hero-sub">
+        <strong>Institucional e Clínica (750h)</strong> — Una Neurociência, Psicologia e Pedagogia para atuar em TDAH, Dislexia e Autismo com padrão Nota Máxima (5) no MEC por R$ 79,90/mês.
+      </p>
+      <div class="hero-actions">
+        <a href="#elementor-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjM1MjUiLCJ0b2dnbGUiOmZhbHNlfQ%3D%3D" class="btn-hero-primary open-popup-trigger" data-cta="hero-primary">
+          Quero me matricular →
+        </a>
+        <a href="#grade" class="btn-hero-outline">
+          Ver grade de 750h →
+        </a>
+      </div>
+      <div class="hero-micro">
+        Top 20 Mais Vendidos · 15 Disciplinas (750h) · Sem TCC · Nota Máxima MEC · R$ 79,90/mês →
+      </div>
+      <div class="elform" style="display:none">[elementor-template id="3525"]</div>
+    </div>
+
+    <div class="hero-showcase">
+      <!-- ESQUERDA: JANELA DO CURSO -->
+      <div class="show-left">
+        <div class="mini-window">
+          <div class="win-bar">
+            <div class="win-dots"><span></span><span></span><span></span></div>
+            <span>faveni.edu.br/neuropsicopedagogia</span>
+          </div>
+          <div class="win-body">
+            <span class="win-tag">● Top 20 Mais Vendidos · 750h</span>
+            <h2>Neuropsicopedagogia Institucional e Clínica</h2>
+            <div class="win-meta">
+              <span>15 disciplinas · 6 meses</span>
+              <span class="win-price">R$ 79,90/mês</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CENTRO: JANELA DO VÍDEO OFICIAL (BwfHfqUc8oY) -->
+      <div class="video-window">
+        <div class="win-bar">
+          <div class="win-dots"><span></span><span></span><span></span></div>
+          <span>neuropsicopedagogia-2027.mp4</span>
+        </div>
+        <div class="hero-video-card" id="heroShortScreen" data-short-id="BwfHfqUc8oY">
+          <span class="video-live-tag">100% online</span>
+          <img src="{{ASSET_URL}}/img/capa-video-2027.jpg" alt="Vídeo oficial Pós-Graduação em Neuropsicopedagogia Institucional e Clínica Faveni" width="960" height="640" fetchpriority="high">
+          <button type="button" class="hero-video-btn" id="heroShortPoster" aria-label="Reproduzir vídeo da Pós-Graduação em Neuropsicopedagogia Faveni">
+            <span class="play-disc" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+            </span>
+            <span class="play-label">Assistir vídeo</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- DIREITA: ALUNOS + SELO OFICIAL MEC NOTA 5 -->
+      <div class="show-right">
+        <div class="learners-block">
+          <div class="avatar-stack" aria-hidden="true">
+            <span>MC</span>
+            <span>JL</span>
+            <span>AS</span>
+            <span>RC</span>
+          </div>
+          <div class="learners-text">
+            <strong>+500 mil</strong> alunos formados
+          </div>
+        </div>
+
+        <div class="mec-card">
+          <div class="mec-official-lockup">
+            <svg class="mec-logo-svg" viewBox="0 0 184 52" fill="none" role="img" aria-label="MEC - Ministério da Educação">
+              <path d="M5 13L14.5 15.5L11 33.5C20 34.5 29 39 36 46.5C26.5 42.8 15.5 40.5 3.5 40L5 13Z" fill="#196e55"/>
+              <path d="M17.5 6L27.5 10.5L23.5 31.5C31.5 34 38.5 39 43.5 46.5C35.5 41.5 26.5 37.5 16 35.5L17.5 6Z" fill="#1ca638"/>
+              <path d="M31 2.5L40 9C35.8 13.8 35.2 21.5 38.8 27.2C41.8 31.5 46.5 33.5 51.5 33L48.5 44C42.5 38.5 36 34.5 29 32.5L31 2.5Z" fill="#f6c500"/>
+              <circle cx="48.5" cy="19.5" r="11.2" fill="#1e5eb8"/>
+              <text x="68" y="31" fill="currentColor" font-family="Plus Jakarta Sans,Inter,sans-serif" font-size="30" font-weight="800" letter-spacing="0.4">MEC</text>
+              <text x="68" y="44" fill="currentColor" opacity="0.72" font-family="Inter,sans-serif" font-size="8.2" font-weight="600" letter-spacing="0.35">MINISTÉRIO DA EDUCAÇÃO</text>
+            </svg>
+            <span class="mec-score-pill">Nota 5</span>
+          </div>
+          <div class="mec-stars" aria-hidden="true">★★★★★</div>
+          <p>Conceito máximo de excelência com validade nacional em concursos e clínicas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SOBRE O CURSO + CARDS VISUAIS 1-SOBRE-2 + BENTO -->
+  <section id="plataforma" class="section section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">Sobre o Curso · 750h</span>
+        <h2>Prepare-se para atuar na escola, na clínica e em concursos.</h2>
+        <p>As dificuldades de aprendizagem e os transtornos do neurodesenvolvimento (TDAH, Dislexia e Autismo) exigem profissionais preparados. Domine como o cérebro aprende e como intervir de forma assertiva.</p>
+      </div>
+
+      <!-- CARDS VISUAIS 1-SOBRE-2 (DIPLOMA + VIDEOAULA + INSTITUIÇÃO REAL) -->
+      <div class="visual-showcase">
+        <article class="vs-card vs-card-wide">
+          <div>
+            <span class="vs-kicker">Dupla Habilitação · 750 Horas</span>
+            <h3>Atuação Institucional e Clínica com Certificado Nota Máxima no MEC</h3>
+            <p>Uma formação completa que integra Neurociência, Psicologia e Pedagogia. Seu certificado de 750h tem validade nacional garantida pelo MEC — ideal para consultórios, escolas, salas de recursos multifuncionais, concursos públicos e provas de títulos.</p>
+          </div>
+          <div class="vs-media">
+            <img src="{{ASSET_URL}}/img/card-diploma-2027.jpg" alt="Certificado de Pós-Graduação em Neuropsicopedagogia reconhecido com Nota Máxima no MEC" width="860" height="573" loading="lazy">
+          </div>
+        </article>
+
+        <article class="vs-card">
+          <div class="vs-media">
+            <img src="{{ASSET_URL}}/img/card-portal-2027.jpg" alt="Portal do Aluno Faveni com videoaulas e apostilas em PDF no computador e celular" width="860" height="573" loading="lazy">
+          </div>
+          <h3>Videoaulas e apostilas no Portal do Aluno 24h</h3>
+          <p>Estude pelo celular ou computador no seu ritmo. Aulas objetivas com mestres e doutores, materiais em PDF e avaliações online liberadas logo após a matrícula.</p>
+        </article>
+
+        <article class="vs-card">
+          <div class="vs-media">
+            <img src="{{WP_MEDIA_2647}}" alt="Estrutura real do Grupo Educacional Faveni" width="860" height="573" loading="lazy">
+          </div>
+          <h3>Estrutura real de referência nacional</h3>
+          <p>Mais do que um site de cursos: o Grupo Educacional Faveni reúne 350 polos presenciais pelo país, mais de 500 mil alunos formados e atendimento humano dedicado.</p>
+        </article>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card span-7">
+          <div>
+            <div class="bento-label">01 · O que você vai dominar</div>
+            <h3>Avaliação e intervenção prática baseada em Neurociência</h3>
+            <p>Formação completa em neurofisiologia, CAA, transtornos do neurodesenvolvimento, autismo, tecnologia assistiva e sociograma.</p>
+          </div>
+          <div class="portal-mock">
+            <div class="portal-row">
+              <strong>Atuação Institucional (Escolas e Salas de Recursos)</strong>
+              <span class="pill-ok">Incluso</span>
+            </div>
+            <div class="portal-row">
+              <strong>Atuação Clínica (Avaliação e Intervenção)</strong>
+              <span class="pill-ok">Incluso</span>
+            </div>
+            <div class="portal-row">
+              <strong>Trabalho de Conclusão (TCC)</strong>
+              <span class="pill-ok">Isento · Opcional</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card span-5">
+          <div>
+            <div class="bento-label">02 · Simulador de Ritmo</div>
+            <h3>Escolha em quanto tempo quer concluir as 750h</h3>
+            <p>Arraste para ver quantas horas por semana você precisa.</p>
+          </div>
+          <div class="slider-box">
+            <div class="slider-head">
+              <strong id="sliderMonths">6 meses</strong>
+              <span id="sliderHours">~6h / semana</span>
+            </div>
+            <input type="range" id="paceRange" class="tech-range" min="6" max="12" step="3" value="6" aria-label="Tempo de conclusão em meses">
+            <div class="slider-scale">
+              <span>6 MESES</span>
+              <span>9 MESES</span>
+              <span>12 MESES</span>
+            </div>
+            <div class="slider-summary">
+              <span id="sliderNote">Foco acelerado para concursos ainda em 2027</span>
+              <strong>R$ 79,90/mês</strong>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card span-6">
+          <div>
+            <div class="bento-label">03 · Por que escolher a melhor</div>
+            <h3>Pós Genérica vs. Padrão Faveni</h3>
+            <p>O barato sai caro quando um edital ou RH questiona o seu certificado. Escolha excelência comprovada.</p>
+          </div>
+          <div class="diff-list">
+            <div class="diff-row">
+              <span>Avaliação MEC</span>
+              <div><span class="diff-old">Nota baixa ou incerta</span><span class="diff-new">Nota Máxima (5.0)</span></div>
+            </div>
+            <div class="diff-row">
+              <span>Carga horária</span>
+              <div><span class="diff-old">360h básicas</span><span class="diff-new">750h completas</span></div>
+            </div>
+            <div class="diff-row">
+              <span>Certificado</span>
+              <div><span class="diff-old">Risco em editais</span><span class="diff-new">Aceito em concursos e RH</span></div>
+            </div>
+            <div class="diff-row">
+              <span>Estrutura real</span>
+              <div><span class="diff-old">Apenas site</span><span class="diff-new">350 polos físicos</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card span-6">
+          <div>
+            <div class="bento-label">04 · Excelência Comprovada no e-MEC</div>
+            <h3>Qualidade de instituição referência, com mensalidade acessível</h3>
+            <p>A escala do Grupo Educacional Faveni permite unir ensino Nota Máxima no MEC a um investimento justo.</p>
+          </div>
+          <div class="mec-bento-seal">
+            <svg viewBox="0 0 184 52" fill="none" role="img" aria-label="MEC - Ministério da Educação">
+              <path d="M5 13L14.5 15.5L11 33.5C20 34.5 29 39 36 46.5C26.5 42.8 15.5 40.5 3.5 40L5 13Z" fill="#196e55"/>
+              <path d="M17.5 6L27.5 10.5L23.5 31.5C31.5 34 38.5 39 43.5 46.5C35.5 41.5 26.5 37.5 16 35.5L17.5 6Z" fill="#1ca638"/>
+              <path d="M31 2.5L40 9C35.8 13.8 35.2 21.5 38.8 27.2C41.8 31.5 46.5 33.5 51.5 33L48.5 44C42.5 38.5 36 34.5 29 32.5L31 2.5Z" fill="#f6c500"/>
+              <circle cx="48.5" cy="19.5" r="11.2" fill="#1e5eb8"/>
+              <text x="68" y="31" fill="currentColor" font-family="Plus Jakarta Sans,Inter,sans-serif" font-size="30" font-weight="800" letter-spacing="0.4">MEC</text>
+              <text x="68" y="44" fill="currentColor" opacity="0.72" font-family="Inter,sans-serif" font-size="8.2" font-weight="600" letter-spacing="0.35">MINISTÉRIO DA EDUCAÇÃO</text>
+            </svg>
+            <div>
+              <strong>Instituição Credenciada · Conceito Máximo 5</strong>
+              <span>Verificação pública no portal e-MEC · +500 mil profissionais diplomados</span>
+            </div>
+          </div>
+          <div class="diff-list">
+            <div class="diff-row">
+              <span>Suporte ao aluno</span>
+              <span class="diff-new">Consultor acadêmico humano</span>
+            </div>
+            <div class="diff-row">
+              <span>Investimento 2027</span>
+              <span class="diff-new">R$ 79,90/mês (sem taxa oculta)</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. GRADE CURRICULAR COMPLETA (15 DISCIPLINAS · 750 HORAS VALIDADAS) -->
+  <section id="grade" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">Matriz Curricular Oficial · 750h</span>
+        <h2>Grade completa de Neuropsicopedagogia Institucional e Clínica.</h2>
+        <p>15 disciplinas estruturadas para atuação prática em contextos escolares e clínicos. Filtre abaixo ou consulte um consultor.</p>
+      </div>
+
+      <div class="cmd-shell">
+        <div class="cmd-top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="search" id="disciplineSearch" placeholder="Filtrar disciplina... (ex: Autismo, LIBRAS, CAA, Clínica, Neurofisiologia)" aria-label="Filtrar disciplina da grade curricular">
+        </div>
+
+        <div class="curriculum-list" id="curriculumList">
+          <div class="curr-row"><span class="curr-num">01</span><span class="curr-name">Neurociência: Evolução e Atualidade</span><span class="curr-hrs">50h</span></div>
+          <div class="curr-row"><span class="curr-num">02</span><span class="curr-name">Neurofisiologia</span><span class="curr-hrs">50h</span></div>
+          <div class="curr-row"><span class="curr-num">03</span><span class="curr-name">Neuropsicopedagogia: Fundamentos e Práticas dos Contextos de Atuação</span><span class="curr-hrs">50h</span></div>
+          <div class="curr-row"><span class="curr-num">04</span><span class="curr-name">Fundamentos Neuropsicopedagogia Institucional</span><span class="curr-hrs">50h</span></div>
+          <div class="curr-row"><span class="curr-num">05</span><span class="curr-name">Fundamentos da Neuropsicopedagogia Clínica</span><span class="curr-hrs">50h</span></div>
+          <div class="curr-row"><span class="curr-num">06</span><span class="curr-name">Comunicação Aumentativa e Alternativa (CAA)</span><span class="curr-hrs">50h</span></div>
+          <div class="curr-row"><span class="curr-num">07</span><span class="curr-name">Transtornos do Neurodesenvolvimento</span><span class="curr-hrs">50h</span></div>
+          <div class="curr-row"><span class="curr-num">08</span><span class="curr-name">LIBRAS – Língua Brasileira de Sinais</span><span class="curr-hrs">40h</span></div>
+          <div class="curr-row"><span class="curr-num">09</span><span class="curr-name">Metodologia da Pesquisa Científica</span><span class="curr-hrs">60h</span></div>
+          <div class="curr-row"><span class="curr-num">10</span><span class="curr-name">O Autismo e Suas Características</span><span class="curr-hrs">50h</span></div>
+          <div class="curr-row"><span class="curr-num">11</span><span class="curr-name">Sala de Recursos Multifuncionais</span><span class="curr-hrs">50h</span></div>
+          <div class="curr-row"><span class="curr-num">12</span><span class="curr-name">Tecnologia Assistiva</span><span class="curr-hrs">50h</span></div>
+          <div class="curr-row"><span class="curr-num">13</span><span class="curr-name">Desenvolvimento Psicomotor</span><span class="curr-hrs">50h</span></div>
+          <div class="curr-row"><span class="curr-num">14</span><span class="curr-name">Avaliação e Intervenção Neuropsicopedagógica</span><span class="curr-hrs">50h</span></div>
+          <div class="curr-row"><span class="curr-num">15</span><span class="curr-name">Sociograma – Intervenção Neuropsicopedagógica Tratando da Convivência em Contextos Coletivos</span><span class="curr-hrs">50h</span></div>
+        </div>
+
+        <div class="curriculum-total">
+          <div>
+            <strong>Carga Horária Total: 750 horas</strong>
+            <span>15 disciplinas obrigatórias · TCC opcional · Conclusão a partir de 6 meses</span>
+          </div>
+          <a href="#elementor-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjM1MjUiLCJ0b2dnbGUiOmZhbHNlfQ%3D%3D" class="btn-pill-green open-popup-trigger" data-cta="grade-cta">
+            Quero me matricular nesta grade →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. DEPOIMENTOS REAIS + REPUTAÇÃO MEC / GOOGLE / RA1000 -->
+  <section id="depoimentos" class="section section-alt">
+    <div class="wrap">
+      <div class="dep-head-row">
+        <div class="section-head">
+          <span class="section-kicker">Depoimentos</span>
+          <h2>Histórias reais de quem já se formou na Faveni.</h2>
+          <p>Assista ao relato em vídeo de profissionais que aceleraram a carreira com a nossa Pós EAD.</p>
+        </div>
+        <div class="dep-summary-pill">
+          <span class="dep-summary-stars" aria-hidden="true">★★★★★</span>
+          <span><strong>5.0 MEC</strong> · +500 mil formados</span>
+        </div>
+      </div>
+
+      <div class="trust-platforms" aria-label="Reputação e avaliações oficiais da Faveni">
+        <div class="tp-card">
+          <div class="tp-icon" aria-hidden="true">
+            <svg viewBox="0 0 60 52" fill="none">
+              <path d="M4 13L13.5 15.5L10 33.5C19 34.5 28 39 35 46.5C25.5 42.8 14.5 40.5 2.5 40L4 13Z" fill="#196e55"/>
+              <path d="M16.5 6L26.5 10.5L22.5 31.5C30.5 34 37.5 39 42.5 46.5C34.5 41.5 25.5 37.5 15 35.5L16.5 6Z" fill="#1ca638"/>
+              <path d="M30 2.5L39 9C34.8 13.8 34.2 21.5 37.8 27.2C40.8 31.5 45.5 33.5 50.5 33L47.5 44C41.5 38.5 35 34.5 28 32.5L30 2.5Z" fill="#f6c500"/>
+              <circle cx="47.5" cy="19.5" r="11" fill="#1e5eb8"/>
+            </svg>
+          </div>
+          <div class="tp-info">
+            <div class="tp-top">
+              <strong>MEC · e-MEC</strong>
+              <span class="tp-badge">Nota Máxima 5</span>
+            </div>
+            <p>Conceito máximo EAD no Ministério da Educação com validade nacional.</p>
+          </div>
+        </div>
+
+        <div class="tp-card">
+          <div class="tp-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M21.8 12.23c0-.72-.06-1.41-.18-2.08H12v3.94h5.49a4.69 4.69 0 0 1-2.03 3.08v2.56h3.29c1.92-1.77 3.05-4.38 3.05-7.5z" fill="#4285F4"/>
+              <path d="M12 22c2.75 0 5.06-.91 6.75-2.47l-3.29-2.56c-.91.61-2.08.97-3.46.97-2.66 0-4.92-1.8-5.73-4.21H2.87v2.64A10 10 0 0 0 12 22z" fill="#34A853"/>
+              <path d="M6.27 13.73a6.02 6.02 0 0 1 0-3.46V7.63H2.87a10 10 0 0 0 0 8.74l3.4-2.64z" fill="#FBBC05"/>
+              <path d="M12 6.06c1.5 0 2.84.51 3.9 1.53l2.92-2.92C17.05 3.02 14.75 2 12 2a10 10 0 0 0-9.13 5.63l3.4 2.64C7.08 7.86 9.34 6.06 12 6.06z" fill="#EA4335"/>
+            </svg>
+          </div>
+          <div class="tp-info">
+            <div class="tp-top">
+              <strong>Google Avaliações</strong>
+              <span class="tp-stars" aria-hidden="true">★★★★★</span>
+            </div>
+            <p>Milhares de avaliações positivas de alunos formados em todo o Brasil.</p>
+          </div>
+        </div>
+
+        <div class="tp-card">
+          <div class="tp-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 56" fill="none">
+              <path d="M17 34L10 53L16 49L21 54L23 36Z" fill="#facc15" stroke="#ca8a04" stroke-width="0.8"/>
+              <path d="M31 34L38 50L32 47L28 52L25 36Z" fill="#facc15" stroke="#ca8a04" stroke-width="0.8"/>
+              <path d="M24 3L27.2 7.5L32.6 5.8L33.4 11.3L39 12.1L37.3 17.4L41.8 20.6L38 24.7L40.6 29.6L35.4 31.6L35.6 37.2L30 36.7L27.8 41.8L24 38.2L20.2 41.8L18 36.7L12.4 37.2L12.6 31.6L7.4 29.6L10 24.7L6.2 20.6L10.7 17.4L9 12.1L14.6 11.3L15.4 5.8L20.8 7.5L24 3Z" fill="#0f8a3c"/>
+              <circle cx="24" cy="22.5" r="12.2" fill="#4ade80"/>
+              <path d="M13 18.5L22.5 29.5L41 9.5L23.2 23.8L13 18.5Z" fill="#ffffff" stroke="#0b662c" stroke-width="0.7" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="tp-info">
+            <div class="tp-top">
+              <strong>Reclame Aqui</strong>
+              <span class="tp-badge">RA1000</span>
+            </div>
+            <p>Certificado RA1000 de excelência no atendimento e suporte ao aluno.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="videos-grid">
+        <article class="video-card">
+          <div class="video-frame" data-video-src="https://pos.faveni.edu.br/wp-content/uploads/2026/06/WhatsApp-Video-2026-06-11-at-14.55.56.mp4">
+            <video playsinline preload="none" muted></video>
+            <div class="video-ui">
+              <button type="button" class="video-play-btn" aria-label="Reproduzir depoimento de Maria da Conceição">▶</button>
+            </div>
+          </div>
+          <div class="dep-body">
+            <div class="dep-top">
+              <span class="dep-stars" aria-hidden="true">★★★★★</span>
+              <span class="dep-verified">✓ Aluna verificada</span>
+            </div>
+            <p class="dep-quote">“Consegui conciliar os estudos com minha rotina de trabalho e concluir a pós-graduação com total segurança e suporte.”</p>
+            <div class="dep-foot">
+              <div class="dep-author">
+                <h3>Maria da Conceição</h3>
+                <p>Pós-Graduação Faveni</p>
+              </div>
+              <button type="button" class="dep-watch">▶ Assistir</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="video-frame" data-video-src="https://pos.faveni.edu.br/wp-content/uploads/2026/06/WhatsApp-Video-2026-06-11-at-14.55.57-1.mp4">
+            <video playsinline preload="none" muted></video>
+            <div class="video-ui">
+              <button type="button" class="video-play-btn" aria-label="Reproduzir depoimento de Janília Lima">▶</button>
+            </div>
+          </div>
+          <div class="dep-body">
+            <div class="dep-top">
+              <span class="dep-stars" aria-hidden="true">★★★★★</span>
+              <span class="dep-verified">✓ Aluna verificada</span>
+            </div>
+            <p class="dep-quote">“Plataforma muito intuitiva, conteúdo direto ao ponto e atendimento rápido sempre que precisei tirar dúvidas.”</p>
+            <div class="dep-foot">
+              <div class="dep-author">
+                <h3>Janília Lima</h3>
+                <p>Pós-Graduação Faveni</p>
+              </div>
+              <button type="button" class="dep-watch">▶ Assistir</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="video-frame" data-video-src="https://pos.faveni.edu.br/wp-content/uploads/2026/06/WhatsApp-Video-2026-06-11-at-14.55.57-2.mp4">
+            <video playsinline preload="none" muted></video>
+            <div class="video-ui">
+              <button type="button" class="video-play-btn" aria-label="Reproduzir depoimento de Ana Souza">▶</button>
+            </div>
+          </div>
+          <div class="dep-body">
+            <div class="dep-top">
+              <span class="dep-stars" aria-hidden="true">★★★★★</span>
+              <span class="dep-verified">✓ Aluna verificada</span>
+            </div>
+            <p class="dep-quote">“A flexibilidade do 100% online fez toda a diferença. Recomendo a Faveni para quem busca qualidade e reconhecimento.”</p>
+            <div class="dep-foot">
+              <div class="dep-author">
+                <h3>Ana Souza</h3>
+                <p>Pós-Graduação Faveni</p>
+              </div>
+              <button type="button" class="dep-watch">▶ Assistir</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="video-frame" data-video-src="https://pos.faveni.edu.br/wp-content/uploads/2026/06/WhatsApp-Video-2026-06-11-at-14.55.58-1.mp4">
+            <video playsinline preload="none" muted></video>
+            <div class="video-ui">
+              <button type="button" class="video-play-btn" aria-label="Reproduzir depoimento de Roberto Carvalho">▶</button>
+            </div>
+          </div>
+          <div class="dep-body">
+            <div class="dep-top">
+              <span class="dep-stars" aria-hidden="true">★★★★★</span>
+              <span class="dep-verified">✓ Aluno verificado</span>
+            </div>
+            <p class="dep-quote">“Certificado reconhecido pelo MEC e excelente custo-benefício. Foi o passo que faltava para valorizar meu currículo.”</p>
+            <div class="dep-foot">
+              <div class="dep-author">
+                <h3>Roberto Carvalho</h3>
+                <p>Pós-Graduação Faveni</p>
+              </div>
+              <button type="button" class="dep-watch">▶ Assistir</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FECHAMENTO 2027 -->
+  <section class="section">
+    <div class="wrap">
+      <div class="closing-shell">
+        <div>
+          <span class="section-kicker">Excelência Nota 5 no MEC · 750h</span>
+          <h2>Torne-se especialista em Neuropsicopedagogia Institucional e Clínica.</h2>
+          <p>Credenciamento oficial Nota Máxima no MEC, grade completa de 15 disciplinas (750h) e atendimento com consultor acadêmico — por um investimento mensal acessível.</p>
+        </div>
+        <div class="closing-price-card">
+          <small>Excelência Acessível · 2027</small>
+          <div class="closing-price">R$ 79,90<span>/mês</span></div>
+          <div class="closing-meta">750h · Nota 5 MEC · Sem TCC</div>
+          <a href="#elementor-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjM1MjUiLCJ0b2dnbGUiOmZhbHNlfQ%3D%3D" class="btn-hero-primary open-popup-trigger" style="width:100%" data-cta="closing-offer">
+            Falar com consultor acadêmico →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ ESPECÍFICO DE NEUROPSICOPEDAGOGIA -->
+  <section id="faq" class="section section-alt">
+    <div class="wrap faq-layout">
+      <div class="faq-aside">
+        <span class="section-kicker">Dúvidas</span>
+        <h2>Respostas rápidas sobre Neuropsicopedagogia.</h2>
+        <p>Quer tirar alguma dúvida sobre a grade de 750h, atuação clínica/escolar ou documentação?</p>
+        <a href="#elementor-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjM1MjUiLCJ0b2dnbGUiOmZhbHNlfQ%3D%3D" class="btn-hero-primary open-popup-trigger" data-cta="faq-aside">
+          Falar com um consultor →
+        </a>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button type="button" class="faq-q" aria-expanded="true">
+            <span>Quem pode fazer a Pós em Neuropsicopedagogia Institucional e Clínica?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a">
+            Qualquer profissional graduado com diploma de ensino superior reconhecido pelo MEC (pedagogos, psicólogos, fonoaudiólogos, terapeutas ocupacionais, professores e demais licenciados, bacharéis ou tecnólogos).
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>O certificado de 750h é reconhecido pelo MEC e aceito em concursos?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a">
+            Sim. A Faveni é credenciada pelo MEC com nota máxima (5) e o certificado de Pós-Graduação Lato Sensu em Neuropsicopedagogia Institucional e Clínica (750h) tem validade nacional para concursos públicos, provas de títulos, escolas e clínicas.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Como funciona a condição de R$ 79,90 mensais para 2027?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a">
+            A mensalidade especial de R$ 79,90/mês vale para novas matrículas da campanha 2027. Ao preencher o formulário, nosso consultor acadêmico confirma os detalhes da sua inscrição com o valor promocional.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Em quanto tempo posso concluir as 750 horas?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a">
+            Você estuda 100% online no seu ritmo e pode concluir o curso a partir de 6 meses, com prazo flexível para conciliar com trabalho e rotina pessoal.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Preciso fazer TCC para receber o certificado?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a">
+            Não. Conforme a Resolução CNE/CES nº 01/2018 do MEC, o Trabalho de Conclusão de Curso (TCC) é opcional na pós-graduação lato sensu.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img class="logo-light" src="{{ASSET_URL}}/img/logo-header.png" alt="Grupo Educacional Faveni" width="220" height="82" loading="lazy">
+        <img class="logo-dark" src="{{ASSET_URL}}/img/logo-footer-cropped.png" alt="Grupo Educacional Faveni" width="396" height="136" loading="lazy">
+        <p>Grupo Educacional Faveni — Pós-Graduação 100% online com nota máxima no MEC, mais de 1.000 cursos e 350 polos em todo o Brasil.</p>
+      </div>
+      <div>
+        <p class="ft-title">Navegação</p>
+        <ul class="ft-links">
+          <li><a href="#plataforma">Sobre o Curso</a></li>
+          <li><a href="#grade">Grade Curricular (750h)</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#faq">Dúvidas Frequentes</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="ft-title">Campanha 2027</p>
+        <ul class="ft-links">
+          <li><a href="#elementor-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjM1MjUiLCJ0b2dnbGUiOmZhbHNlfQ%3D%3D" class="open-popup-trigger" data-cta="footer-cta">Iniciar matrícula 2027</a></li>
+          <li><span>Credenciamento MEC · Nota 5</span></li>
+          <li><span>Ensino 100% Online</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2027 Grupo Educacional Faveni. Todos os direitos reservados.</span>
+      <span>Condições promocionais sujeitas à disponibilidade da campanha 2027.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" id="mobileBar" aria-label="Oferta 2027">
+  <div class="mobile-bar-price">
+    <small>Neuropsicopedagogia · 750h</small>
+    <strong>R$ 79,90/mês</strong>
+  </div>
+  <a href="#elementor-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjM1MjUiLCJ0b2dnbGUiOmZhbHNlfQ%3D%3D" class="btn-pill-green open-popup-trigger" data-cta="mobile-bar">
+    Iniciar matrícula →
+  </a>
+</div>
